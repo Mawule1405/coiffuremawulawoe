@@ -1,0 +1,215 @@
+/* Coiffure Mawulawoè
+   Couleurs et police : voir la charte graphique. */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --rose: #E20366;
+  --rose-fonce: #B80052;
+  --pale: #FDEBF3;
+  --noir: #000;
+  --blanc: #fff;
+  --rond: 2.5rem;      /* boutons : bords arrondis de la charte */
+  --marge: clamp(1.25rem, 5vw, 5rem);
+  --espace: clamp(4rem, 9vw, 8rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font: 500 1.0625rem/1.55 "Montserrat", Arial, sans-serif;
+  color: var(--noir);
+  background: var(--blanc);
+  -webkit-text-size-adjust: 100%;
+}
+
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+a { color: inherit; }
+
+h1, h2 { font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 5.25rem); line-height: 1.02; }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.06; }
+h3 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
+
+:focus-visible { outline: 3px solid var(--noir); outline-offset: 3px; box-shadow: 0 0 0 3px var(--blanc); }
+
+.evitement { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: .75rem 1rem; background: var(--noir); color: var(--blanc); }
+.evitement:focus { top: 1rem; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: .625rem var(--marge);
+  background: var(--blanc);
+}
+.entete-logo img { margin-left: -.6rem; width: clamp(11.5rem, 18vw, 15rem); }
+.menu { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.25rem); font-weight: 600; }
+.menu a { padding: .625rem 0; text-decoration: none; }
+.menu a:hover { color: var(--rose); }
+.menu .menu-tel { padding: .625rem 1.375rem; border-radius: var(--rond); background: var(--noir); color: var(--blanc); white-space: nowrap; }
+.menu .menu-tel:hover { background: var(--rose); color: var(--blanc); }
+.menu-bouton { display: none; }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.5rem; padding: .75rem 1.625rem;
+  border: 2px solid transparent; border-radius: var(--rond);
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.bouton-noir { background: var(--noir); color: var(--blanc); }
+.bouton-noir:hover { background: var(--blanc); color: var(--noir); }
+.bouton-ligne { border-color: currentColor; }
+.bouton-ligne:hover { background: var(--blanc); border-color: var(--blanc); color: var(--noir); }
+.bouton-rose { background: var(--rose); color: var(--blanc); }
+.bouton-rose:hover { background: var(--rose-fonce); }
+
+/* ---------- Accueil ---------- */
+.accueil { display: grid; background: var(--rose); color: var(--blanc); }
+.accueil-texte { padding: clamp(2.5rem, 6vw, 5rem) var(--marge); align-self: center; }
+.accueil-texte p { max-width: 32ch; margin-top: 1.5rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.accueil-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+.accueil-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 25%; }
+
+/* Le rideau : des tresses pendues devant la photo, qui s'écartent à l'ouverture */
+.rideau { position: absolute; inset: 0; pointer-events: none; }
+.tresse {
+  position: absolute; top: -1.5rem; left: var(--depart);
+  width: var(--l); height: 108%;
+  background: url("../images/tresse-noire.svg") top center / var(--l) auto repeat-y;
+  transform-origin: 50% 0;
+  transform: translateX(var(--dx, 0)) rotate(calc(var(--angle, 0deg) + var(--vent, 0deg)));
+  transition: transform .5s ease-out;
+}
+.tresse::after { /* la perle au bout */
+  content: ""; position: absolute; left: 50%; bottom: -1.1em; width: 1.25em; height: 1.25em;
+  border: .32em solid var(--rose); border-radius: 50%; background: transparent;
+  transform: translateX(-50%); font-size: calc(var(--l) * .8);
+}
+.rideau.ouvert .tresse { left: var(--arrivee); height: var(--h); transition: transform .5s ease-out, left 1.5s cubic-bezier(.65, 0, .2, 1), height 1.5s cubic-bezier(.65, 0, .2, 1); }
+.rideau.pose .tresse { transition: transform .5s ease-out; }
+
+/* ---------- Coiffures ---------- */
+.coiffures { padding: var(--espace) var(--marge); }
+.titre-bloc { display: grid; gap: 1.25rem; }
+.titre-bloc p { max-width: 46ch; }
+.liste { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.liste li {
+  display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1.5rem; row-gap: .375rem;
+  padding: 1.75rem 0; border-top: 2px solid var(--noir);
+}
+.liste li:last-child { border-bottom: 2px solid var(--noir); }
+.dessin { grid-row: 1 / span 3; display: flex; justify-content: space-between; height: 100%; min-height: 6.5rem; overflow: hidden; }
+.dessin img { width: 100%; height: 100%; object-fit: contain; }
+.dessin i { --l: .75rem; width: var(--l); background: url("../images/tresse-noire.svg") top center / var(--l) auto repeat-y; }
+.dessin-fines i { --l: .625rem; }
+.dessin-nattes i { --l: 1.2rem; }
+.dessin-queue { justify-content: center; }
+.dessin-queue i { --l: 2.75rem; }
+.dessin-modele i { --l: 2.25rem; background-image: url("../images/tresse-rose.svg"); }
+.liste a { justify-self: start; margin-top: .25rem; padding: .5rem 0; color: var(--rose); font-weight: 700; text-underline-offset: .25em; }
+.liste a:hover { color: var(--noir); }
+
+/* ---------- Salon ---------- */
+.salon { display: grid; background: var(--pale); }
+.salon-porte img { width: 100%; height: 100%; object-fit: cover; }
+.salon-texte { padding: clamp(2.5rem, 6vw, 5rem) var(--marge); }
+.salon-texte p { max-width: 48ch; margin-top: 1.25rem; }
+.lien { font-weight: 700; text-underline-offset: .25em; }
+.lien:hover { color: var(--rose-fonce); }
+.salon-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.salon-duo > * { aspect-ratio: 4 / 5; width: 100%; height: 100%; object-fit: cover; min-width: 0; }
+.video { position: relative; overflow: hidden; background: var(--noir); }
+.video video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.video-bouton {
+  position: absolute; inset: auto .75rem .75rem .75rem; min-height: 3rem; padding: .5rem;
+  border: 0; border-radius: var(--rond); background: var(--noir); color: var(--blanc); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.video-bouton:hover { background: var(--rose); }
+.video-bouton:focus-visible { outline-color: var(--blanc); }
+
+/* ---------- Rendez-vous ---------- */
+.rdv { display: grid; gap: 3rem; padding: var(--espace) var(--marge); }
+.rdv-intro > p { max-width: 42ch; margin-top: 1.25rem; }
+.contact { display: grid; gap: 1.25rem; margin-top: 2.25rem; }
+.contact dd { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 700; letter-spacing: -.015em; }
+.contact a { text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.contact a:hover { color: var(--rose); }
+
+.formulaire { display: grid; gap: 1.75rem; min-width: 0; }
+.formulaire legend, .formulaire label { font-weight: 700; }
+.choix { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: .75rem; }
+.choix label { position: relative; cursor: pointer; }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: flex; align-items: center; min-height: 3rem; padding: .5rem 1.25rem; border: 2px solid var(--noir); border-radius: var(--rond); font-weight: 600; }
+.choix label:hover span { background: var(--pale); }
+.choix input:checked + span { background: var(--rose); border-color: var(--rose); color: var(--blanc); }
+.choix input:focus-visible + span { outline: 3px solid var(--noir); outline-offset: 3px; }
+.champs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.champs label { min-width: 0; }
+.champs .large { grid-column: 1 / -1; }
+.formulaire input[type="date"], .formulaire input[type="text"], .formulaire select, .formulaire textarea {
+  display: block; width: 100%; min-height: 3.25rem; margin-top: .5rem; padding: .75rem .875rem;
+  border: 2px solid var(--noir); border-radius: 1rem; background: var(--blanc); color: var(--noir);
+  font: inherit; font-weight: 500;
+}
+.formulaire textarea { border-color: var(--pale); background: var(--pale); resize: vertical; line-height: 1.5; }
+.formulaire .bouton { justify-self: start; }
+
+/* ---------- Pied de page ---------- */
+.pied {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem;
+  padding: 2.5rem var(--marge); background: var(--noir); color: var(--blanc);
+}
+.pied img { width: 15rem; }
+.credit { flex-basis: 100%; padding-top: 1.5rem; border-top: 1px solid #555; font-size: 1rem; }
+.credit a { display: inline-block; margin-right: 1.25rem; padding: .25rem 0; }
+.pied a:hover { color: var(--pale); }
+
+/* Barre d'appel fixe, sur téléphone seulement */
+.barre { display: none; }
+
+/* ---------- Grands écrans ---------- */
+@media (min-width: 60rem) {
+  .accueil { grid-template-columns: 1fr 1fr; min-height: min(46rem, calc(100vh - 5rem)); }
+  .accueil-photo { aspect-ratio: auto; }
+  .titre-bloc { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; }
+  .liste li { grid-template-columns: 9rem 1fr 1.3fr 19rem; align-items: center; column-gap: 2.5rem; padding: 0; }
+  .dessin { grid-row: auto; height: 8.5rem; }
+  .liste a { justify-self: end; margin: 0; }
+  .salon { grid-template-columns: 1fr 1fr; }
+  .salon-texte { align-self: center; }
+  .rdv { grid-template-columns: 1fr 1.2fr; gap: clamp(3rem, 7vw, 7rem); }
+}
+
+/* ---------- Téléphones ---------- */
+@media (max-width: 47.99rem) {
+  .menu-bouton { display: block; min-height: 2.75rem; padding: .5rem 1.25rem; border: 2px solid var(--noir); border-radius: var(--rond); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .menu { display: none; position: absolute; inset: 100% 0 auto 0; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem var(--marge) 1.5rem; background: var(--blanc); border-bottom: 2px solid var(--noir); font-size: 1.25rem; }
+  .menu.ouvert { display: flex; }
+  .menu .menu-tel { margin-top: .75rem; text-align: center; }
+  .actions .bouton, .formulaire .bouton { width: 100%; }
+  .barre { position: fixed; inset: auto 0 0 0; z-index: 9; display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; padding: .625rem var(--marge) calc(.625rem + env(safe-area-inset-bottom)); background: var(--blanc); transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .barre.visible { transform: none; visibility: visible; }
+  .barre a { display: grid; place-items: center; min-height: 3.25rem; border-radius: var(--rond); background: var(--noir); color: var(--blanc); font-weight: 700; text-decoration: none; }
+  .barre a:first-child { background: var(--rose); }
+  .pied { padding-bottom: 7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
